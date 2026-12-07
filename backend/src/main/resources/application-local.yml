@@ -1,0 +1,9 @@
+# Perfil local: solo para el propio MacBook por HTTP. Cookie no segura (ADR-T07). No usar con otros dispositivos.
+server:
+  address: 127.0.0.1
+af:
+  session:
+    cookie-secure: false
+springdoc:
+  api-docs:
+    enabled: true

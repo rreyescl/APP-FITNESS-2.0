@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<p>Hola, <span th:text="${displayName}">Nombre</span>.</p>
+<p>Alguien intentó registrar de nuevo este correo. Para activar la cuenta debes confirmar tu correo y elegir una contraseña nueva. El enlace vence en 24 horas.</p>
+<p><a th:href="${link}" th:text="${link}">enlace</a></p>
+<p>Si no fuiste tú, ignora este mensaje.</p>
+</body>
+</html>

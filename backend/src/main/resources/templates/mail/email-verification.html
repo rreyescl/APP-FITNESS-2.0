@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<p>Hola, <span th:text="${displayName}">Nombre</span>.</p>
+<p>Confirma tu correo para activar tu cuenta de App Fitness. Te pediremos la contraseña que elegiste al registrarte. El enlace vence en 24 horas.</p>
+<p><a th:href="${link}" th:text="${link}">enlace</a></p>
+<p>Si no creaste esta cuenta, no la confirmes: ignora este mensaje.</p>
+</body>
+</html>

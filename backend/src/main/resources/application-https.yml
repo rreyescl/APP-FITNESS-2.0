@@ -1,0 +1,8 @@
+# Perfil HTTPS: el backend solo escucha en la interfaz local y atiende a través del proxy (Caddy), que termina TLS.
+# Cookies seguras (HttpOnly, SameSite Lax, Secure) y token anti-CSRF también con Secure. ADR-T07.
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: framework
+af:
+  session:
+    cookie-secure: true

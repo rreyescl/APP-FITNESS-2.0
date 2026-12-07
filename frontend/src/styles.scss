@@ -1,0 +1,60 @@
+@use '@angular/material' as mat;
+
+// Tema propio de App Fitness (ADR-T05). La identidad de marca definitiva está pendiente: estos colores son provisionales.
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: (
+      plain-family: 'Roboto, "Helvetica Neue", Arial, sans-serif',
+      brand-family: 'Roboto, "Helvetica Neue", Arial, sans-serif',
+    ),
+    density: 0,
+  ));
+}
+
+:root {
+  --af-page-width: 72rem;
+  --af-narrow-width: 28rem;
+  --af-space: 1rem;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--mat-sys-surface, #fff);
+  color: var(--mat-sys-on-surface, #1b1b1f);
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+h1 { font: var(--mat-sys-headline-small); margin: 0 0 var(--af-space); }
+h1:focus { outline: none; }
+h2 { font: var(--mat-sys-title-medium); margin: 0 0 .5rem; }
+
+.page { max-width: var(--af-page-width); margin: 0 auto; padding: var(--af-space); box-sizing: border-box; }
+.page-narrow { max-width: var(--af-narrow-width); margin: 0 auto; padding: var(--af-space); box-sizing: border-box; }
+.stack { display: flex; flex-direction: column; gap: var(--af-space); }
+.stack > mat-form-field { width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row.between { justify-content: space-between; }
+.muted { color: var(--mat-sys-on-surface-variant, #444); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 1000; }
+.skip-link:focus { left: 0; }
+a { color: var(--mat-sys-primary, #0b57d0); }
+:focus-visible { outline: 3px solid var(--mat-sys-primary, #0b57d0); outline-offset: 2px; }
+// Indicador de foco visible y consistente (WCAG 2.4.7). Algunos componentes de Material lo quitan; se fuerza, salvo en
+// los campos de texto, donde el foco ya se muestra con el borde resaltado del campo.
+:focus-visible:not(.mat-mdc-input-element) { outline: 3px solid var(--mat-sys-primary, #0b57d0) !important; outline-offset: 2px !important; }
+
+// Campos de texto: el foco se refuerza con una línea inferior de 3 px en el color primario y un contorno exterior,
+// además del cambio de color de la etiqueta (WCAG 2.4.7 y 1.4.11).
+.mat-mdc-form-field.mat-focused .mdc-text-field--filled {
+  box-shadow: inset 0 -3px 0 var(--mat-sys-primary, #0b57d0);
+  outline: 2px solid var(--mat-sys-primary, #0b57d0);
+  outline-offset: 2px;
+}

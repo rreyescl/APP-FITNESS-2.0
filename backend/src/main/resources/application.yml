@@ -1,0 +1,70 @@
+spring:
+  application.name: app-fitness-backend
+  datasource:
+    url: ${AF_DB_URL}
+    username: ${AF_DB_APP_USER}
+    password: ${AF_DB_APP_PASSWORD}
+  flyway:
+    url: ${AF_DB_URL}
+    user: ${AF_DB_MIGRATOR_USER}
+    password: ${AF_DB_MIGRATOR_PASSWORD}
+    placeholders:
+      app_role: ${AF_DB_APP_USER}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  session:
+    jdbc.initialize-schema: never
+    timeout: 14d
+  mail:
+    host: ${AF_MAIL_HOST:localhost}
+    port: ${AF_MAIL_PORT:1025}
+server:
+  error.include-message: never
+  error.include-stacktrace: never
+  error.include-binding-errors: never
+af:
+  public-base-url: ${AF_PUBLIC_BASE_URL:http://localhost:4200}
+  mail-from: no-reply@example.test
+  terms-version: terms-2026-12-ficticio-v1
+  session:
+    absolute-max: 30d
+    cookie-secure: true
+  planning:
+    # Fechas de calendario sin zona (D-027). Zona para decidir qué día es «hoy»; vacía = la del servidor. OTR-07 sigue abierta.
+    calendar-zone: ""
+  places:
+    # Provisionales y configurables (P-09). El nombre es único entre los lugares activos del alumno.
+    max-per-student: 20
+    max-custom-items: 30
+    name-max-length: 80
+    label-max-length: 60
+  invitations:
+    # Provisionales y configurables. D-032 PR-20.13 no aprueba cifras fijas.
+    ttl: 14d
+    resend-cooldown: 5m
+    daily-limit: 50
+    max-pending: 200
+  tokens:
+    email-verification-ttl: 24h
+    password-recovery-ttl: 1h
+    resend-cooldown: 60s
+    resend-daily-limit: 5
+    # Intentos con contraseña errónea permitidos con un enlace original de verificación (provisional y configurable).
+    verification-max-attempts: 5
+  auth:
+    password-min-length: 10
+    password-max-length: 128
+    throttle:
+      threshold: 5
+      base-seconds: 15
+      max-seconds: 900
+      origin-threshold: 30
+
+# Contrato OpenAPI (ADR-T06): se genera a partir del código y se compara con backend/openapi/openapi-v1.json.
+# Desactivado salvo en el perfil local y en las pruebas; sin interfaz interactiva.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

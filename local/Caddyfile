@@ -1,0 +1,53 @@
+# Proxy HTTPS local de App Fitness (ADR-T07). Único proceso que escucha en la red local.
+# - Termina TLS con la autoridad de certificación INTERNA de Caddy (solo desarrollo y demostración, datos ficticios).
+# - Sirve el frontend compilado y reenvía /api al backend, que solo escucha en 127.0.0.1: un único origen HTTPS.
+# - No instala la CA en el sistema (skip_install_trust). Ver README para confiar en ella en los dispositivos de prueba.
+# Variables (las fija scripts/local-env.sh): AF_HTTPS_PORT, AF_BACKEND_PORT, AF_FRONTEND_DIST, AF_LAN_IP, AF_LAN_HOST.
+{
+	admin off
+	skip_install_trust
+	local_certs
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://localhost:{$AF_HTTPS_PORT}, https://127.0.0.1:{$AF_HTTPS_PORT}, https://{$AF_LAN_IP}:{$AF_HTTPS_PORT}, https://{$AF_LAN_HOST}:{$AF_HTTPS_PORT} {
+	tls internal
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:{$AF_BACKEND_PORT} {
+			header_up X-Forwarded-Proto https
+		}
+	}
+
+	# Documentación del contrato y rutas técnicas del backend: no se publican por el proxy.
+	handle /v3/* {
+		respond 404
+	}
+
+	handle {
+		root * "{$AF_FRONTEND_DIST}"
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		header /index.html Cache-Control "no-store"
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stderr
+		format console
+		# Las rutas con tokens nunca llegan aquí: los enlaces llevan el token en el fragmento (#), que el navegador no envía.
+	}
+}

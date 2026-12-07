@@ -1,0 +1,26 @@
+# Secretos y configuración local (ADR-T11)
+.env.local
+.env.*.local
+*.pem
+*.key
+# Backend
+backend/target/
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+# IDE y sistema
+.idea/
+.vscode/
+.DS_Store
+# Datos locales
+*.log
+# Artefactos de pruebas E2E y de compilación de E2E
+frontend/dist-e2e/
+frontend/e2e-report/
+frontend/test-results/
+
+# Datos reales
+legacy/data/real/
+# Sistema de muestra y datos reales: nunca se publican (gobernanza §4 y §5)
+legacy/
